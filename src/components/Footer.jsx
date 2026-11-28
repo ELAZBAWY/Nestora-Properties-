@@ -76,8 +76,13 @@ export default function Footer({ onOpenInquiry }) {
             </span>
             <ul className="space-y-2.5 text-xs font-editorial-sans text-[#4B5356] dark:text-[#C5C9C3]">
               <li>
-                <Link href="/#philosophy" className="hover:text-[#202A35] dark:hover:text-[#F3F0E8] transition-colors">
+                <Link href="/about" className="hover:text-[#202A35] dark:hover:text-[#F3F0E8] transition-colors">
                   {t("footer_about")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="hover:text-[#202A35] dark:hover:text-[#F3F0E8] transition-colors">
+                  {t("nav_services")}
                 </Link>
               </li>
               <li>

@@ -4,49 +4,58 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-serif: var(--font-eb-garamond), "EB Garamond", Georgia, serif;
-  --font-sans: var(--font-dm-sans), "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-arabic-serif: var(--font-ibm-plex-sans-arabic), "IBM Plex Sans Arabic", sans-serif;
-  --font-arabic-sans: var(--font-ibm-plex-sans-arabic), "IBM Plex Sans Arabic", sans-serif;
+  --font-serif:
+    var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans:
+    var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic-serif:
+    var(--font-ibm-plex-sans-arabic), "IBM Plex Sans Arabic", sans-serif;
+  --font-arabic-sans:
+    var(--font-ibm-plex-sans-arabic), "IBM Plex Sans Arabic", sans-serif;
 
-  --color-warm-sand: #EAE3D8;
-  --color-warm-sand-light: #F4EFE6;
-  --color-warm-sand-dark: #D8CEBE;
-  --color-ivory: #F3F0E8;
+  --color-warm-sand: #eae3d8;
+  --color-warm-sand-light: #f4efe6;
+  --color-warm-sand-dark: #d8cebe;
+  --color-ivory: #f3f0e8;
   --color-soft-charcoal: #263442;
-  --color-charcoal-dark: #111B26;
-  --color-muted-bronze: #A88F70;
-  --color-bronze-dark: #705B3F;
+  --color-charcoal-dark: #111b26;
+  --color-muted-bronze: #a88f70;
+  --color-bronze-dark: #705b3f;
   --color-hairline: rgba(38, 52, 66, 0.14);
-  --color-hairline-solid: #D9D2C4;
+  --color-hairline-solid: #d9d2c4;
   --color-hairline-dark: rgba(243, 240, 232, 0.16);
+}
+@layer base {
+  button {
+    cursor: pointer;
+  }
 }
 
 :root {
-  --background: #F3F0E8;
-  --foreground: #202A35;
-  --card: #F3F0E8;
-  --card-foreground: #202A35;
-  --panel: #EEE9DE;
-  --border: #D9D2C4;
+  --background: #f3f0e8;
+  --foreground: #202a35;
+  --card: #f3f0e8;
+  --card-foreground: #202a35;
+  --panel: #eee9de;
+  --border: #d9d2c4;
   --primary: #263442;
-  --primary-foreground: #F3F0E8;
-  --secondary: #A88F70;
-  --secondary-foreground: #FAF9F6;
-  --tertiary: #E5DED0;
+  --primary-foreground: #f3f0e8;
+  --secondary: #a88f70;
+  --secondary-foreground: #faf9f6;
+  --tertiary: #e5ded0;
   --hairline: rgba(38, 52, 66, 0.14);
 }
 
 .dark {
-  --background: #17232F;
-  --foreground: #F3F0E8;
-  --card: #1E2D3A;
-  --card-foreground: #F3F0E8;
+  --background: #17232f;
+  --foreground: #f3f0e8;
+  --card: #1e2d3a;
+  --card-foreground: #f3f0e8;
   --panel: #213341;
   --border: rgba(243, 240, 232, 0.14);
-  --primary: #F3F0E8;
-  --primary-foreground: #17232F;
-  --secondary: #C4AD8E;
+  --primary: #f3f0e8;
+  --primary-foreground: #17232f;
+  --secondary: #c4ad8e;
   --secondary-foreground: #141513;
   --tertiary: #263846;
   --hairline: rgba(243, 240, 232, 0.14);
@@ -54,31 +63,102 @@
 
 /* Palette bridge for the existing utility classes. Keeping this centralized
    lets the full site move to the warmer ivory / deep navy system consistently. */
-[class~="bg-[#FAF9F6]"] { background-color: var(--color-ivory) !important; }
-[class~="bg-[#F8F7F4]"] { background-color: var(--panel) !important; }
-[class~="bg-[#F4F3F1]"] { background-color: var(--color-warm-sand-light) !important; }
-[class~="bg-[#EAE3D8]"] { background-color: var(--tertiary) !important; }
-[class~="bg-[#1A1C1A]"] { background-color: var(--card) !important; }
-[class~="bg-[#242521]"] { background-color: var(--primary) !important; }
-[class~="bg-[#0F100C]"] { background-color: var(--color-charcoal-dark) !important; }
-[class~="bg-[#141513]"] { background-color: var(--background) !important; }
+[class~="bg-[#FAF9F6]"] {
+  background-color: var(--color-ivory) !important;
+}
+[class~="bg-[#F8F7F4]"] {
+  background-color: var(--panel) !important;
+}
+[class~="bg-[#F4F3F1]"] {
+  background-color: var(--color-warm-sand-light) !important;
+}
+[class~="bg-[#EAE3D8]"] {
+  background-color: var(--tertiary) !important;
+}
+[class~="bg-[#1A1C1A]"] {
+  background-color: var(--card) !important;
+}
+[class~="bg-[#242521]"] {
+  background-color: var(--primary) !important;
+}
+[class~="bg-[#0F100C]"] {
+  background-color: var(--color-charcoal-dark) !important;
+}
+[class~="bg-[#141513]"] {
+  background-color: var(--background) !important;
+}
 
-[class~="text-[#FAF9F6]"] { color: var(--color-ivory) !important; }
-[class~="text-[#1A1C1A]"] { color: var(--foreground) !important; }
-[class~="text-[#242521]"] { color: var(--primary) !important; }
-[class~="text-[#464741]"] { color: #4B5356 !important; }
+[class~="text-[#FAF9F6]"] {
+  color: var(--color-ivory) !important;
+}
+[class~="text-[#1A1C1A]"] {
+  color: var(--foreground) !important;
+}
+[class~="text-[#242521]"] {
+  color: var(--primary) !important;
+}
+[class~="text-[#464741]"] {
+  color: #4b5356 !important;
+}
 
-[class~="border-[#FAF9F6]"] { border-color: var(--color-ivory) !important; }
-[class~="border-[#E2DBD0]"] { border-color: var(--border) !important; }
-[class~="border-[#242521]"] { border-color: var(--primary) !important; }
+[class~="border-[#FAF9F6]"] {
+  border-color: var(--color-ivory) !important;
+}
+[class~="border-[#E2DBD0]"] {
+  border-color: var(--border) !important;
+}
+[class~="border-[#242521]"] {
+  border-color: var(--primary) !important;
+}
 
-.dark [class*="dark:bg-[#FAF9F6]"] { background-color: var(--primary) !important; }
-.dark [class*="dark:bg-[#1A1C1A]"] { background-color: var(--card) !important; }
-.dark [class*="dark:bg-[#141513]"] { background-color: var(--background) !important; }
-.dark [class*="dark:bg-[#202220]"] { background-color: var(--panel) !important; }
-.dark [class*="dark:text-[#FAF9F6]"] { color: var(--foreground) !important; }
-.dark [class*="dark:text-[#1A1C1A]"] { color: var(--primary-foreground) !important; }
-.dark [class*="dark:border-[#FAF9F6]"] { border-color: var(--foreground) !important; }
+.dark [class*="dark:bg-[#FAF9F6]"] {
+  background-color: var(--primary) !important;
+}
+.dark [class*="dark:bg-[#1A1C1A]"] {
+  background-color: var(--card) !important;
+}
+.dark [class*="dark:bg-[#141513]"] {
+  background-color: var(--background) !important;
+}
+.dark [class*="dark:bg-[#202220]"] {
+  background-color: var(--panel) !important;
+}
+.dark [class*="dark:text-[#FAF9F6]"] {
+  color: var(--foreground) !important;
+}
+.dark [class*="dark:text-[#1A1C1A]"] {
+  color: var(--primary-foreground) !important;
+}
+.dark [class*="dark:border-[#FAF9F6]"] {
+  border-color: var(--foreground) !important;
+}
+
+/* Editorial page dark-mode audit. These legacy utility literals remain the
+   light-mode source values, while the scoped bridge keeps their hierarchy
+   readable on the deep navy surfaces. */
+.dark .about-page [class~="text-[#705B3F]"],
+.dark .services-page [class~="text-[#705B3F]"] {
+  color: var(--secondary) !important;
+}
+.dark .about-page [class~="text-[#4B5356]"],
+.dark .services-page [class~="text-[#4B5356]"] {
+  color: #c5c9c3 !important;
+}
+.dark .about-page [class~="border-[#D9D2C4]"],
+.dark .services-page [class~="border-[#D9D2C4]"] {
+  border-color: var(--border) !important;
+}
+.dark .about-page [class~="bg-[#202220]"] {
+  background-color: var(--background) !important;
+  border-color: var(--background) !important;
+}
+.dark .services-page [class*="bg-[#F3F0E8]"] {
+  background-color: var(--panel) !important;
+  color: var(--foreground) !important;
+}
+.dark .services-page [class*="text-[#202A35]"] {
+  color: var(--foreground) !important;
+}
 
 * {
   box-sizing: border-box;
@@ -90,7 +170,9 @@ html {
   background-color: var(--background);
   color: var(--foreground);
   scroll-behavior: smooth;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 body {
@@ -124,6 +206,51 @@ body {
   font-weight: 300;
   line-height: 1.5rem;
   letter-spacing: 0.02em;
+}
+
+/* English typography: Inter is the single Latin type system across the site.
+   Arabic keeps its existing IBM Plex Sans Arabic overrides below. */
+[dir="ltr"] h1,
+[dir="ltr"] h2,
+[dir="ltr"] h3,
+[dir="ltr"] h4,
+[dir="ltr"] h5,
+[dir="ltr"] h6 {
+  font-family:
+    var(--font-inter),
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+[dir="ltr"] .font-editorial-serif {
+  font-weight: 600;
+}
+
+[dir="ltr"] .font-editorial-sans {
+  font-weight: 400;
+}
+
+[dir="ltr"] h1 {
+  font-weight: 800 !important;
+}
+
+[dir="ltr"] h2,
+[dir="ltr"] h3,
+[dir="ltr"] h4,
+[dir="ltr"] h5,
+[dir="ltr"] h6 {
+  font-weight: 700 !important;
+}
+
+[dir="ltr"] nav .label-caps {
+  font-weight: 500 !important;
+}
+
+[dir="ltr"] button.label-caps,
+[dir="ltr"] a.label-caps {
+  font-weight: 600 !important;
 }
 
 /* RTL Typography & Layout Overrides */
@@ -283,11 +410,21 @@ body {
 }
 
 .nestora-enter {
+  opacity: 1;
+  transform: none;
+}
+
+.nestora-stagger > * {
+  opacity: 1;
+  transform: none;
+}
+
+.scroll-reveal-ready .nestora-enter {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
 }
 
-.nestora-stagger > * {
+.scroll-reveal-ready .nestora-stagger > * {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
 }
@@ -300,12 +437,37 @@ body {
   animation: nestora-rise-in 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.nestora-stagger > *:nth-child(1) { animation-delay: 80ms; }
-.nestora-stagger > *:nth-child(2) { animation-delay: 150ms; }
-.nestora-stagger > *:nth-child(3) { animation-delay: 220ms; }
-.nestora-stagger > *:nth-child(4) { animation-delay: 290ms; }
-.nestora-stagger > *:nth-child(5) { animation-delay: 360ms; }
-.nestora-stagger > *:nth-child(6) { animation-delay: 430ms; }
+.nestora-interactive-image {
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 500ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nestora-interactive-image:hover {
+    transform: scale(1.025);
+    filter: saturate(1.05);
+  }
+}
+
+.nestora-stagger > *:nth-child(1) {
+  animation-delay: 80ms;
+}
+.nestora-stagger > *:nth-child(2) {
+  animation-delay: 150ms;
+}
+.nestora-stagger > *:nth-child(3) {
+  animation-delay: 220ms;
+}
+.nestora-stagger > *:nth-child(4) {
+  animation-delay: 290ms;
+}
+.nestora-stagger > *:nth-child(5) {
+  animation-delay: 360ms;
+}
+.nestora-stagger > *:nth-child(6) {
+  animation-delay: 430ms;
+}
 
 .nestora-card {
   will-change: transform;

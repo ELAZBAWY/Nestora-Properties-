@@ -13,6 +13,9 @@ export default function Navbar({ onOpenInquiry }) {
 
   const isHome = pathname === "/";
   const isProperties = pathname === "/properties" || pathname.startsWith("/properties/");
+  const isServices = pathname === "/services";
+  const isAbout = pathname === "/about";
+  const isContact = pathname === "/contact";
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#FAF9F6]/95 dark:bg-[#141513]/95 backdrop-blur-md border-b border-[rgba(36,37,33,0.1)] dark:border-[rgba(250,249,246,0.1)] transition-colors duration-200">
@@ -58,17 +61,35 @@ export default function Navbar({ onOpenInquiry }) {
               {t("nav_properties")}
             </Link>
             <Link
-              href="/#philosophy"
-              className="nestora-nav-link label-caps text-xs py-2 tracking-[0.16em] text-[#464741] dark:text-[#A0A29C] hover:text-[#1A1C1A] dark:hover:text-[#FAF9F6] transition-colors"
+              href="/services"
+              className={`nestora-nav-link label-caps text-xs py-2 tracking-[0.16em] transition-colors relative ${
+                isServices
+                  ? "text-[#1A1C1A] dark:text-[#FAF9F6] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#1A1C1A] dark:after:bg-[#FAF9F6]"
+                  : "text-[#464741] dark:text-[#A0A29C] hover:text-[#1A1C1A] dark:hover:text-[#FAF9F6]"
+              }`}
+            >
+              {t("nav_services")}
+            </Link>
+            <Link
+              href="/about"
+              className={`nestora-nav-link label-caps text-xs py-2 tracking-[0.16em] transition-colors relative ${
+                isAbout
+                  ? "text-[#1A1C1A] dark:text-[#FAF9F6] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#1A1C1A] dark:after:bg-[#FAF9F6]"
+                  : "text-[#464741] dark:text-[#A0A29C] hover:text-[#1A1C1A] dark:hover:text-[#FAF9F6]"
+              }`}
             >
               {t("nav_about")}
             </Link>
-            <button
-              onClick={() => onOpenInquiry?.(t("nav_contact"))}
-              className="nestora-nav-link label-caps text-xs py-2 tracking-[0.16em] text-[#464741] dark:text-[#A0A29C] hover:text-[#1A1C1A] dark:hover:text-[#FAF9F6] transition-colors cursor-pointer"
+            <Link
+              href="/contact"
+              className={`nestora-nav-link label-caps text-xs py-2 tracking-[0.16em] transition-colors relative ${
+                isContact
+                  ? "text-[#1A1C1A] dark:text-[#FAF9F6] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#1A1C1A] dark:after:bg-[#FAF9F6]"
+                  : "text-[#464741] dark:text-[#A0A29C] hover:text-[#1A1C1A] dark:hover:text-[#FAF9F6]"
+              }`}
             >
               {t("nav_contact")}
-            </button>
+            </Link>
           </nav>
         </div>
 
@@ -198,21 +219,26 @@ export default function Navbar({ onOpenInquiry }) {
             {t("nav_properties")}
           </Link>
           <Link
-            href="/#philosophy"
+            href="/services"
             onClick={() => setMobileMenuOpen(false)}
-            className="label-caps text-sm text-[#464741] dark:text-[#A0A29C]"
+            className={`label-caps text-sm ${isServices ? "text-[#1A1C1A] dark:text-[#FAF9F6] font-bold" : "text-[#464741] dark:text-[#A0A29C]"}`}
+          >
+            {t("nav_services")}
+          </Link>
+          <Link
+            href="/about"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`label-caps text-sm ${isAbout ? "text-[#1A1C1A] dark:text-[#FAF9F6] font-bold" : "text-[#464741] dark:text-[#A0A29C]"}`}
           >
             {t("nav_about")}
           </Link>
-          <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenInquiry?.(t("nav_contact"));
-            }}
-            className="label-caps text-sm text-left rtl:text-right text-[#464741] dark:text-[#A0A29C]"
+          <Link
+            href="/contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`label-caps text-sm text-left rtl:text-right ${isContact ? "text-[#1A1C1A] dark:text-[#FAF9F6] font-bold" : "text-[#464741] dark:text-[#A0A29C]"}`}
           >
             {t("nav_contact")}
-          </button>
+          </Link>
           <div className="h-[1px] bg-[rgba(36,37,33,0.1)] dark:bg-[rgba(250,249,246,0.1)] my-1" />
           <div className="flex items-center justify-between text-xs font-editorial-sans text-[#464741] dark:text-[#A0A29C]">
             <a href="tel:+20227904400" className="flex items-center gap-2" dir="ltr">

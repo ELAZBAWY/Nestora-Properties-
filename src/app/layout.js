@@ -1,17 +1,12 @@
-import { EB_Garamond, DM_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
 import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 
-const ebGaramond = EB_Garamond({
-  variable: "--font-eb-garamond",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -35,7 +30,7 @@ export default function RootLayout({ children }) {
       dir="ltr"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${ebGaramond.variable} ${dmSans.variable} ${ibmPlexSansArabic.variable} h-full antialiased`}
+      className={`${inter.variable} ${ibmPlexSansArabic.variable} h-full antialiased`}
     >
       <head>
         <script
